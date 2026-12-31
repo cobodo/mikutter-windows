@@ -75,6 +75,19 @@ Plugin.create(:windows) do
     end
   end
 
+  # Pangoは、指定されたフォントと、Windowsに登録されている代わりのフォントしか探さない。
+  # 登録されているものはフォントによって違い、全くないこともあるので、Windowsに付属する各言語のフォントを補う。
+  # 日本語のフォントを先にしないと、漢字が中国語の字形になることがある
+  fallback_fonts = [
+    'Yu Gothic UI', 'Segoe UI', 'Segoe UI Symbol', 'Malgun Gothic', 'Microsoft YaHei', 'Microsoft JhengHei', # ハングル、漢字、記号
+    'Leelawadee UI', 'Nirmala UI', 'Myanmar Text', 'Javanese Text', 'Microsoft Himalaya', 'Mongolian Baiti', # アジアの文字
+    'Ebrima', 'Gadugi', 'Segoe UI Historic', 'SimSun-ExtB' # アフリカや北アメリカの文字、古代の文字、あまり使われない漢字
+  ].freeze
+
+  filter_fallback_font_families do |families|
+    [families | fallback_fonts]
+  end
+
   # 再生方法が設定されていなければ先頭のものが使われるので、defsoundを使わずに先頭へ加える
   filter_sound_servers do |servers|
     play = ->(filename) { Plugin::Windows::Sound.play(filename) if FileTest.exist?(filename) }
