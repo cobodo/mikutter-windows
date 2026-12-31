@@ -88,6 +88,17 @@ Plugin.create(:windows) do
     [families | fallback_fonts]
   end
 
+  # Pangoが選ぶフォントでは、日本語が中国語のフォントで表示されるので、日本語のフォントを使う
+  generic_fonts = {
+    'serif' => ['Yu Mincho'],
+    'monospace' => ['Courier New', 'BIZ UDGothic', 'MS Gothic'],
+    'math' => ['Cambria Math']
+  }.freeze
+
+  filter_font_family_of_generic do |generic, families|
+    [generic, (generic_fonts[generic] || []) | families]
+  end
+
   # 再生方法が設定されていなければ先頭のものが使われるので、defsoundを使わずに先頭へ加える
   filter_sound_servers do |servers|
     play = ->(filename) { Plugin::Windows::Sound.play(filename) if FileTest.exist?(filename) }
