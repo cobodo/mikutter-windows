@@ -88,8 +88,10 @@ Plugin.create(:windows) do
     [families | fallback_fonts]
   end
 
-  # Pangoが選ぶフォントでは、日本語が中国語のフォントで表示されるので、日本語のフォントを使う
+  # Pangoが選ぶフォントでは、日本語が中国語のフォントで表示されるので、日本語のフォントを使う。
+  # sans-serifではTahomaとMS Gothicが選ばれるが、MS Gothicの日本語は、英数字とベースラインがずれて表示される
   generic_fonts = {
+    'sans-serif' => ['Yu Gothic UI'],
     'serif' => ['Yu Mincho'],
     'monospace' => ['Courier New', 'BIZ UDGothic', 'MS Gothic'],
     'math' => ['Cambria Math']
