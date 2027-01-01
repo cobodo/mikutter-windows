@@ -81,7 +81,9 @@ Plugin.create(:windows) do
   fallback_fonts = [
     'Yu Gothic UI', 'Segoe UI', 'Segoe UI Symbol', 'Malgun Gothic', 'Microsoft YaHei', 'Microsoft JhengHei', # ハングル、漢字、記号
     'Leelawadee UI', 'Nirmala UI', 'Myanmar Text', 'Javanese Text', 'Microsoft Himalaya', 'Mongolian Baiti', # アジアの文字
-    'Ebrima', 'Gadugi', 'Segoe UI Historic', 'SimSun-ExtB' # アフリカや北アメリカの文字、古代の文字、あまり使われない漢字
+    'Microsoft Yi Baiti', 'Microsoft New Tai Lue', 'Microsoft Tai Le', 'Microsoft PhagsPa', 'MV Boli',
+    'Ebrima', 'Gadugi', 'Segoe UI Historic', 'SimSun-ExtB', # アフリカや北アメリカの文字、古代の文字、あまり使われない漢字
+    'Sans Serif Collection', 'Courier New' # 上のどれにもない結合文字や、使う人の少ない文字、アラビア文字の合字
   ].freeze
 
   filter_fallback_font_families do |families|
